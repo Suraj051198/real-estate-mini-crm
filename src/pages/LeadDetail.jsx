@@ -17,7 +17,7 @@ export default function LeadDetail() {
   const { leads, updateStatus, addNote } = useLeads()
   const showToast = useToast()
   const [noteText, setNoteText] = useState('')
-  const [noteError, setNoteError] = useState('')
+  const canAddNote = noteText.trim() !== '' // spaces-only notes are not allowed
 
   const lead = leads.find((item) => item.id === id)
 
@@ -49,14 +49,9 @@ export default function LeadDetail() {
 
   const handleAddNote = (event) => {
     event.preventDefault()
-    const text = noteText.trim()
-    if (!text) {
-      setNoteError('Write something before adding a note')
-      return
-    }
-    addNote(lead.id, text)
+    if (!canAddNote) return
+    addNote(lead.id, noteText)
     setNoteText('')
-    setNoteError('')
     showToast('Note added')
   }
 
@@ -136,25 +131,14 @@ export default function LeadDetail() {
               maxLength={NOTE_MAX_LENGTH}
               placeholder="e.g. Called the client, site visit fixed for Saturday 11 AM"
               value={noteText}
-              onChange={(event) => {
-                setNoteText(event.target.value)
-                if (noteError) setNoteError('')
-              }}
-              aria-invalid={Boolean(noteError)}
-              aria-describedby={noteError ? 'new-note-error' : undefined}
-              className={`${fieldClass(Boolean(noteError))} resize-y`}
+              onChange={(event) => setNoteText(event.target.value)}
+              className={`${fieldClass(false)} resize-y`}
             />
             <div className="mt-2 flex items-start justify-between gap-3">
-              {noteError ? (
-                <p id="new-note-error" className="text-xs text-rose-600">
-                  {noteError}
-                </p>
-              ) : (
-                <p className="text-xs text-slate-400 tabular-nums">
-                  {noteText.length}/{NOTE_MAX_LENGTH}
-                </p>
-              )}
-              <Button type="submit" size="sm">
+              <p className="text-xs text-slate-400 tabular-nums">
+                {noteText.length}/{NOTE_MAX_LENGTH}
+              </p>
+              <Button type="submit" size="sm" disabled={!canAddNote}>
                 Add note
               </Button>
             </div>

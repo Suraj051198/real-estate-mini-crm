@@ -34,3 +34,25 @@ describe('auth stays in sync with localStorage', () => {
     expect(screen.queryByText('Priya Patil')).not.toBeInTheDocument()
   })
 })
+
+describe('lead detail', () => {
+  it('keeps Add note disabled until the note has real text, then lists notes newest first', async () => {
+    loginAs()
+    const { user } = renderApp('/leads/L003')
+    const button = await screen.findByRole('button', { name: 'Add note' })
+    const textarea = screen.getByLabelText('Add a note')
+
+    expect(button).toBeDisabled()
+    await user.type(textarea, '   ')
+    expect(button).toBeDisabled()
+
+    await user.type(textarea, 'Asked for the 3 BHK price sheet')
+    expect(button).toBeEnabled()
+    await user.click(button)
+
+    const notes = screen.getAllByRole('listitem').map((item) => item.textContent)
+    expect(notes[0]).toContain('Asked for the 3 BHK price sheet')
+    expect(textarea).toHaveValue('')
+    expect(button).toBeDisabled()
+  })
+})
