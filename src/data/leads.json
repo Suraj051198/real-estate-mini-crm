@@ -1,0 +1,438 @@
+[
+  {
+    "id": "L001",
+    "name": "Rahul Sharma",
+    "phone": "9823401567",
+    "email": "rahul.sharma@example.com",
+    "project": "Skyline Heights",
+    "budget": 8500000,
+    "source": "Website",
+    "status": "New",
+    "date": "2026-12-12T11:30:00.000Z",
+    "notes": []
+  },
+  {
+    "id": "L002",
+    "name": "Priya Patil",
+    "phone": "9765012348",
+    "email": "priya.patil@example.com",
+    "project": "Green Valley",
+    "budget": 4500000,
+    "source": "Facebook",
+    "status": "Contacted",
+    "date": "2026-12-09T21:30:00.000Z",
+    "notes": [
+      {
+        "id": "N002-1",
+        "text": "Called, interested in a 2 BHK. Asked for the brochure on WhatsApp.",
+        "createdAt": "2026-12-11T09:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L003",
+    "name": "Amit Deshmukh",
+    "phone": "9881234076",
+    "email": "amit.deshmukh@example.com",
+    "project": "Riverside Residency",
+    "budget": 6200000,
+    "source": "Google Ads",
+    "status": "Site Visit",
+    "date": "2026-12-07T07:30:00.000Z",
+    "notes": [
+      {
+        "id": "N003-1",
+        "text": "Shared floor plans for the 3 BHK, tower B.",
+        "createdAt": "2026-12-08T19:30:00.000Z"
+      },
+      {
+        "id": "N003-2",
+        "text": "Site visit done on Saturday; liked the river-facing units.",
+        "createdAt": "2026-12-10T07:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L004",
+    "name": "Sneha Kulkarni",
+    "phone": "9970456123",
+    "email": "sneha.kulkarni@example.com",
+    "project": "Sunrise Towers",
+    "budget": 3800000,
+    "source": "Instagram",
+    "status": "New",
+    "date": "2026-12-04T17:30:00.000Z",
+    "notes": []
+  },
+  {
+    "id": "L005",
+    "name": "Vikram Singh",
+    "phone": "9812347650",
+    "email": "vikram.singh@example.com",
+    "project": "Palm Grove Villas",
+    "budget": 21000000,
+    "source": "Referral",
+    "status": "Negotiation",
+    "date": "2026-12-02T11:30:00.000Z",
+    "notes": [
+      {
+        "id": "N005-1",
+        "text": "Wants a corner villa. Asked about a 5% discount on the base price.",
+        "createdAt": "2026-12-03T23:30:00.000Z"
+      },
+      {
+        "id": "N005-2",
+        "text": "Second meeting fixed with the sales head.",
+        "createdAt": "2026-12-05T11:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L006",
+    "name": "Anjali Mehta",
+    "phone": "9004561238",
+    "email": "anjali.mehta@example.com",
+    "project": "Skyline Heights",
+    "budget": 9200000,
+    "source": "99acres",
+    "status": "Booked",
+    "date": "2026-11-29T21:30:00.000Z",
+    "notes": [
+      {
+        "id": "N006-1",
+        "text": "Token amount received. Agreement signing next week.",
+        "createdAt": "2026-12-01T09:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L007",
+    "name": "Rohan Joshi",
+    "phone": "8857012364",
+    "email": "rohan.joshi@example.com",
+    "project": "Green Valley",
+    "budget": 5100000,
+    "source": "Walk-in",
+    "status": "Contacted",
+    "date": "2026-11-27T07:30:00.000Z",
+    "notes": []
+  },
+  {
+    "id": "L008",
+    "name": "Pooja Shinde",
+    "phone": "9545123067",
+    "email": "pooja.shinde@example.com",
+    "project": "Riverside Residency",
+    "budget": 4700000,
+    "source": "Website",
+    "status": "Lost",
+    "date": "2026-11-24T17:30:00.000Z",
+    "notes": [
+      {
+        "id": "N008-1",
+        "text": "Budget too low for the current inventory. Will reach out when the new phase launches.",
+        "createdAt": "2026-11-26T05:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L009",
+    "name": "Karan Malhotra",
+    "phone": "9819023456",
+    "email": "karan.malhotra@example.com",
+    "project": "Palm Grove Villas",
+    "budget": 25000000,
+    "source": "Google Ads",
+    "status": "Site Visit",
+    "date": "2026-11-22T11:30:00.000Z",
+    "notes": [
+      {
+        "id": "N009-1",
+        "text": "Visited the sample villa with family.",
+        "createdAt": "2026-11-23T23:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L010",
+    "name": "Neha Gupta",
+    "phone": "9922013457",
+    "email": "neha.gupta@example.com",
+    "project": "Sunrise Towers",
+    "budget": 3500000,
+    "source": "Facebook",
+    "status": "New",
+    "date": "2026-11-19T21:30:00.000Z",
+    "notes": []
+  },
+  {
+    "id": "L011",
+    "name": "Sagar Pawar",
+    "phone": "7709123456",
+    "email": "sagar.pawar@example.com",
+    "project": "Green Valley",
+    "budget": 4200000,
+    "source": "Walk-in",
+    "status": "Booked",
+    "date": "2026-11-17T07:30:00.000Z",
+    "notes": [
+      {
+        "id": "N011-1",
+        "text": "Booked unit GV-1204. Home loan with SBI in process.",
+        "createdAt": "2026-11-18T19:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L012",
+    "name": "Kavya Nair",
+    "phone": "9867054321",
+    "email": "kavya.nair@example.com",
+    "project": "Skyline Heights",
+    "budget": 11500000,
+    "source": "Instagram",
+    "status": "Negotiation",
+    "date": "2026-11-14T17:30:00.000Z",
+    "notes": [
+      {
+        "id": "N012-1",
+        "text": "Comparing with a project in Baner. Sent the price sheet, \"final offer\" valid till month end.",
+        "createdAt": "2026-11-16T05:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L013",
+    "name": "Arjun Iyer",
+    "phone": "9820567431",
+    "email": "arjun.iyer@example.com",
+    "project": "Riverside Residency",
+    "budget": 6800000,
+    "source": "99acres",
+    "status": "Contacted",
+    "date": "2026-11-12T11:30:00.000Z",
+    "notes": []
+  },
+  {
+    "id": "L014",
+    "name": "Meera Jadhav",
+    "phone": "8806123459",
+    "email": "meera.jadhav@example.com",
+    "project": "Sunrise Towers",
+    "budget": 3900000,
+    "source": "Referral",
+    "status": "Site Visit",
+    "date": "2026-11-09T21:30:00.000Z",
+    "notes": [
+      {
+        "id": "N014-1",
+        "text": "Site visit scheduled for Sunday 11 AM.",
+        "createdAt": "2026-11-11T09:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L015",
+    "name": "Siddharth Rao",
+    "phone": "9741203658",
+    "email": "siddharth.rao@example.com",
+    "project": "Palm Grove Villas",
+    "budget": 18500000,
+    "source": "Website",
+    "status": "New",
+    "date": "2026-11-07T07:30:00.000Z",
+    "notes": []
+  },
+  {
+    "id": "L016",
+    "name": "Isha Bhosale",
+    "phone": "9637410258",
+    "email": "isha.bhosale@example.com",
+    "project": "Green Valley",
+    "budget": 4900000,
+    "source": "Google Ads",
+    "status": "Contacted",
+    "date": "2026-11-04T17:30:00.000Z",
+    "notes": []
+  },
+  {
+    "id": "L017",
+    "name": "Nikhil Verma",
+    "phone": "9958012473",
+    "email": "nikhil.verma@example.com",
+    "project": "Skyline Heights",
+    "budget": 7600000,
+    "source": "Facebook",
+    "status": "Lost",
+    "date": "2026-11-02T11:30:00.000Z",
+    "notes": [
+      {
+        "id": "N017-1",
+        "text": "Not reachable after 3 calls. Marked lost.",
+        "createdAt": "2026-11-03T23:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L018",
+    "name": "Tanvi Gokhale",
+    "phone": "9890345127",
+    "email": "tanvi.gokhale@example.com",
+    "project": "Riverside Residency",
+    "budget": 5900000,
+    "source": "Website",
+    "status": "Booked",
+    "date": "2026-10-30T21:30:00.000Z",
+    "notes": [
+      {
+        "id": "N018-1",
+        "text": "Booked 2 BHK, floor 9. Possession Dec 2027.",
+        "createdAt": "2026-11-01T09:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L019",
+    "name": "Harsh Agarwal",
+    "phone": "9829056713",
+    "email": "harsh.agarwal@example.com",
+    "project": "Palm Grove Villas",
+    "budget": 23500000,
+    "source": "99acres",
+    "status": "Negotiation",
+    "date": "2026-10-28T07:30:00.000Z",
+    "notes": [
+      {
+        "id": "N019-1",
+        "text": "Negotiating on parking + club membership.",
+        "createdAt": "2026-10-29T19:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L020",
+    "name": "Ritu Chavan",
+    "phone": "9422106538",
+    "email": "ritu.chavan@example.com",
+    "project": "Sunrise Towers",
+    "budget": 3200000,
+    "source": "Instagram",
+    "status": "New",
+    "date": "2026-10-25T17:30:00.000Z",
+    "notes": []
+  },
+  {
+    "id": "L021",
+    "name": "Manish Thakur",
+    "phone": "9805123764",
+    "email": "manish.thakur@example.com",
+    "project": "Green Valley",
+    "budget": 5400000,
+    "source": "Referral",
+    "status": "Site Visit",
+    "date": "2026-10-23T11:30:00.000Z",
+    "notes": []
+  },
+  {
+    "id": "L022",
+    "name": "Shreya Kapoor",
+    "phone": "9811067345",
+    "email": "shreya.kapoor@example.com",
+    "project": "Skyline Heights",
+    "budget": 9800000,
+    "source": "Google Ads",
+    "status": "Contacted",
+    "date": "2026-10-20T21:30:00.000Z",
+    "notes": [
+      {
+        "id": "N022-1",
+        "text": "Interested, wants to visit after Diwali.",
+        "createdAt": "2026-10-22T09:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L023",
+    "name": "Omkar More",
+    "phone": "9561230478",
+    "email": "omkar.more@example.com",
+    "project": "Riverside Residency",
+    "budget": 6400000,
+    "source": "Walk-in",
+    "status": "Site Visit",
+    "date": "2026-10-18T07:30:00.000Z",
+    "notes": []
+  },
+  {
+    "id": "L024",
+    "name": "Divya Menon",
+    "phone": "9846071235",
+    "email": "divya.menon@example.com",
+    "project": "Sunrise Towers",
+    "budget": 4100000,
+    "source": "Website",
+    "status": "Negotiation",
+    "date": "2026-10-15T17:30:00.000Z",
+    "notes": [
+      {
+        "id": "N024-1",
+        "text": "Asked for payment plan options (20:80).",
+        "createdAt": "2026-10-17T05:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L025",
+    "name": "Yash Kale",
+    "phone": "9767304512",
+    "email": "yash.kale@example.com",
+    "project": "Green Valley",
+    "budget": 4400000,
+    "source": "Facebook",
+    "status": "Lost",
+    "date": "2026-10-13T11:30:00.000Z",
+    "notes": []
+  },
+  {
+    "id": "L026",
+    "name": "Aarti Salunkhe",
+    "phone": "9673012854",
+    "email": "aarti.salunkhe@example.com",
+    "project": "Palm Grove Villas",
+    "budget": 19500000,
+    "source": "Referral",
+    "status": "Booked",
+    "date": "2026-10-10T21:30:00.000Z",
+    "notes": [
+      {
+        "id": "N026-1",
+        "text": "Booked villa PG-07. Referral bonus credited to Kavya N.",
+        "createdAt": "2026-10-12T09:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "L027",
+    "name": "Pranav Bhatt",
+    "phone": "9725013846",
+    "email": "pranav.bhatt@example.com",
+    "project": "Skyline Heights",
+    "budget": 8800000,
+    "source": "Instagram",
+    "status": "Contacted",
+    "date": "2026-10-08T07:30:00.000Z",
+    "notes": []
+  },
+  {
+    "id": "L028",
+    "name": "Swati Deshpande",
+    "phone": "9850671243",
+    "email": "swati.deshpande@example.com",
+    "project": "Riverside Residency",
+    "budget": 5600000,
+    "source": "99acres",
+    "status": "New",
+    "date": "2026-10-05T17:30:00.000Z",
+    "notes": []
+  }
+]
