@@ -8,7 +8,9 @@ import LeadsTable from '../components/leads/LeadsTable'
 import Pagination from '../components/leads/Pagination'
 import LeadsToolbar from '../components/leads/LeadsToolbar'
 import { useLeads } from '../context/LeadsContext'
+import { useToast } from '../context/ToastContext'
 import { useLeadsQuery } from '../hooks/useLeadsQuery'
+import { exportLeadsToCsv } from '../utils/exportCsv'
 
 // Recharts is the heaviest dependency, so the chart is code-split into its own
 // chunk and loaded after the rest of the dashboard.
@@ -17,6 +19,7 @@ const LeadsChart = lazy(() => import('../components/dashboard/LeadsChart'))
 export default function Dashboard() {
   const { leads } = useLeads()
   const query = useLeadsQuery(leads)
+  const showToast = useToast()
   const [isAddOpen, setAddOpen] = useState(false)
   const closeAddModal = useCallback(() => setAddOpen(false), [])
   const resultsRef = useRef(null)
@@ -25,6 +28,13 @@ export default function Dashboard() {
     query.setPage(nextPage)
     // On long mobile lists, bring the top of the results back into view.
     resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  // Exports every lead that matches the current search/filters (all pages), in the current sort order.
+  const handleExport = () => {
+    const count = query.results.length
+    exportLeadsToCsv(query.results)
+    showToast(`Exported ${count} ${count === 1 ? 'lead' : 'leads'} to CSV`)
   }
 
   return (
@@ -54,7 +64,14 @@ export default function Dashboard() {
       <section
         ref={resultsRef}
         className="scroll-mt-20 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-        <LeadsToolbar query={query} />
+        <LeadsToolbar
+          query={query}
+          actions={
+            <Button variant="secondary" onClick={handleExport} disabled={query.total === 0}>
+              Export CSV
+            </Button>
+          }
+        />
 
         {query.total === 0 ? (
           <EmptyState
