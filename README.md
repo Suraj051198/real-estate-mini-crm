@@ -79,7 +79,7 @@ npm run dev        # http://localhost:5173
 - **Reset demo data** button to restore the original 28 leads
 - Toast messages after adding a lead, changing status, adding a note, exporting and logging out
 - Clicking a summary card filters the table by that status
-- The chart is lazy-loaded, so the main bundle is 283 kB instead of 714 kB
+- The chart is lazy-loaded, so the main bundle is about 285 kB instead of 714 kB
 - 47 unit tests covering validation, the reducer, the filter/sort/paginate pipeline, CSV escaping and formatting
 
 ## Design decisions
