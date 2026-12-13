@@ -3,11 +3,19 @@ import { describe, expect, it, vi } from 'vitest'
 import { STORAGE_KEYS } from './constants'
 import seedLeads from './data/leads.json'
 import { loginAs, renderApp } from './test/renderApp'
+import { exportLeadsToCsv } from './utils/exportCsv'
 
 // Recharts needs real layout (ResizeObserver, sizes) that jsdom doesn't have.
 // The chart is covered by the browser check; here it is replaced with a stub.
 vi.mock('./components/dashboard/LeadsChart', () => ({
   default: () => <div data-testid="leads-chart" />,
+}))
+
+// The download itself (Blob, <a download>) is unit-tested in exportCsv.test.js;
+// here we only check WHICH leads the dashboard hands to it.
+vi.mock('./utils/exportCsv', async (importOriginal) => ({
+  ...(await importOriginal()),
+  exportLeadsToCsv: vi.fn(),
 }))
 
 // Helpers for the dashboard
@@ -162,6 +170,22 @@ describe('dashboard', () => {
 
     await user.selectOptions(screen.getByLabelText('Filter by status'), 'New')
     expect(pager()).toHaveTextContent('Showing 1–6 of 6')
+  })
+
+  it('exports every filtered lead (all pages, current sort) to CSV', async () => {
+    loginAs()
+    const { user } = renderApp('/')
+    await user.selectOptions(await screen.findByLabelText('Filter by project'), 'Skyline Heights')
+    await user.selectOptions(screen.getByLabelText('Sort leads'), 'name_asc')
+    await user.click(screen.getByRole('button', { name: 'Export CSV' }))
+
+    const expected = seedLeads
+      .filter((lead) => lead.project === 'Skyline Heights')
+      .map((lead) => lead.name)
+      .sort((a, b) => a.localeCompare(b))
+    const exported = exportLeadsToCsv.mock.lastCall[0].map((lead) => lead.name)
+    expect(exported).toEqual(expected)
+    expect(await screen.findByText(`Exported ${expected.length} leads to CSV`)).toBeInTheDocument()
   })
 
   it('resets to the seed data after confirming', async () => {

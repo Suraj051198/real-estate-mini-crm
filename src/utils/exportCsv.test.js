@@ -1,5 +1,41 @@
-import { describe, expect, it } from 'vitest'
-import { escapeCsvValue, getCsvFileName, leadsToCsv } from './exportCsv'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { escapeCsvValue, exportLeadsToCsv, getCsvFileName, leadsToCsv } from './exportCsv'
+
+describe('exportLeadsToCsv (browser download)', () => {
+  const originalUrl = { create: URL.createObjectURL, revoke: URL.revokeObjectURL }
+
+  afterEach(() => {
+    URL.createObjectURL = originalUrl.create
+    URL.revokeObjectURL = originalUrl.revoke
+    vi.restoreAllMocks()
+    vi.useRealTimers()
+  })
+
+  it('downloads a UTF-8 Blob named leads_YYYY-MM-DD.csv and cleans up', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 11, 15, 10, 0))
+    URL.createObjectURL = vi.fn(() => 'blob:mock')
+    URL.revokeObjectURL = vi.fn()
+    let clicked = null
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function () {
+      clicked = { name: this.download, href: this.href, inPage: document.body.contains(this) }
+    })
+
+    exportLeadsToCsv([])
+
+    expect(clicked).toEqual({ name: 'leads_2026-12-15.csv', href: 'blob:mock', inPage: true })
+    expect(document.querySelector('a[download]')).toBeNull() // link removed after click
+
+    const blob = URL.createObjectURL.mock.calls[0][0]
+    expect(blob.type).toBe('text/csv;charset=utf-8')
+    const bytes = new Uint8Array(await blob.arrayBuffer())
+    expect([...bytes.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]) // UTF-8 BOM for Excel
+
+    expect(URL.revokeObjectURL).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(1000)
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:mock')
+  })
+})
 
 describe('escapeCsvValue', () => {
   it.each([
