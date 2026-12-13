@@ -4,7 +4,7 @@ A lead-management dashboard for a real-estate sales team. It covers capturing en
 
 Built with React + Vite as a front-end-only app. Data lives in the browser (`localStorage`), seeded with 28 sample leads.
 
-**Live demo:** _add the Vercel URL here after deploying_
+**Live demo:** https://real-estate-mini-crm.vercel.app
 
 ### Demo login
 
