@@ -1,10 +1,11 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import Button from '../components/common/Button'
 import EmptyState from '../components/common/EmptyState'
 import SummaryCards from '../components/dashboard/SummaryCards'
 import AddLeadModal from '../components/leads/AddLeadModal'
 import LeadCard from '../components/leads/LeadCard'
 import LeadsTable from '../components/leads/LeadsTable'
+import Pagination from '../components/leads/Pagination'
 import LeadsToolbar from '../components/leads/LeadsToolbar'
 import { useLeads } from '../context/LeadsContext'
 import { useLeadsQuery } from '../hooks/useLeadsQuery'
@@ -14,6 +15,13 @@ export default function Dashboard() {
   const query = useLeadsQuery(leads)
   const [isAddOpen, setAddOpen] = useState(false)
   const closeAddModal = useCallback(() => setAddOpen(false), [])
+  const resultsRef = useRef(null)
+
+  const handlePageChange = (nextPage) => {
+    query.setPage(nextPage)
+    // On long mobile lists, bring the top of the results back into view.
+    resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   return (
     <div className="space-y-6">
@@ -33,7 +41,9 @@ export default function Dashboard() {
         onSelectStatus={(status) => query.setFilter('status', status)}
       />
 
-      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+      <section
+        ref={resultsRef}
+        className="scroll-mt-20 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
         <LeadsToolbar query={query} />
 
         {query.total === 0 ? (
@@ -60,6 +70,14 @@ export default function Dashboard() {
                 </li>
               ))}
             </ul>
+            <Pagination
+              page={query.page}
+              totalPages={query.totalPages}
+              from={query.from}
+              to={query.to}
+              total={query.total}
+              onPageChange={handlePageChange}
+            />
           </>
         )}
       </section>
