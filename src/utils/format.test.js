@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatBudget, toDateStamp } from './format'
+import { formatBudget, formatDate, formatDateTime, toDateStamp } from './format'
 
 describe('formatBudget', () => {
   it.each([
@@ -21,5 +21,16 @@ describe('formatBudget', () => {
 describe('toDateStamp', () => {
   it('formats a local date as YYYY-MM-DD', () => {
     expect(toDateStamp(new Date(2026, 11, 5))).toBe('2026-12-05')
+  })
+})
+
+describe('invalid dates', () => {
+  it('show a dash instead of "Invalid Date"', () => {
+    expect(formatDate('xyz')).toBe('—')
+    expect(formatDateTime(undefined)).toBe('—')
+  })
+
+  it('give an empty date stamp', () => {
+    expect(toDateStamp(new Date('xyz'))).toBe('')
   })
 })

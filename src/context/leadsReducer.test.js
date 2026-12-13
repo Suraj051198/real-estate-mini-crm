@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import seedLeads from '../data/leads.json'
-import { ACTIONS, getSeedLeads, leadsReducer } from './leadsReducer'
+import { STORAGE_KEYS } from '../constants'
+import { ACTIONS, getSeedLeads, isValidLead, leadsReducer, loadLeads } from './leadsReducer'
 
 const state = getSeedLeads()
 
@@ -37,5 +38,54 @@ describe('leadsReducer', () => {
 
   it('returns the same state for unknown actions', () => {
     expect(leadsReducer(state, { type: 'UNKNOWN' })).toBe(state)
+  })
+})
+
+describe('loadLeads (first load / reading localStorage)', () => {
+  const save = (value) => localStorage.setItem(STORAGE_KEYS.leads, value)
+
+  it('uses the seed data when storage is empty', () => {
+    expect(loadLeads()).toEqual(seedLeads)
+  })
+
+  it('returns saved leads when they are valid', () => {
+    const saved = getSeedLeads().slice(0, 3)
+    save(JSON.stringify(saved))
+    expect(loadLeads()).toEqual(saved)
+  })
+
+  it.each([
+    ['invalid JSON', 'garbage'],
+    ['a non-array', '{"id":"x"}'],
+    ['an empty array', '[]'],
+    ['only malformed leads', '[{"id":"x"}]'],
+  ])('falls back to the seed data for %s', (_, value) => {
+    save(value)
+    expect(loadLeads()).toHaveLength(seedLeads.length)
+  })
+
+  it('drops malformed leads but keeps the valid ones', () => {
+    const [good] = getSeedLeads()
+    save(JSON.stringify([good, { id: 'x' }, { ...good, id: 'L-2', notes: null }, null]))
+    expect(loadLeads()).toEqual([good])
+  })
+})
+
+describe('isValidLead', () => {
+  const [lead] = getSeedLeads()
+
+  it('accepts a seed lead', () => {
+    expect(isValidLead(lead)).toBe(true)
+  })
+
+  it.each([
+    ['missing name', { ...lead, name: undefined }],
+    ['budget as text', { ...lead, budget: '45 L' }],
+    ['unparseable date', { ...lead, date: 'yesterday' }],
+    ['notes not an array', { ...lead, notes: 'none' }],
+    ['a broken note', { ...lead, notes: [{ id: 'n1' }] }],
+    ['null', null],
+  ])('rejects a lead with %s', (_, value) => {
+    expect(isValidLead(value)).toBe(false)
   })
 })

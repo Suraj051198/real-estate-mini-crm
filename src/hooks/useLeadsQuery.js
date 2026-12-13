@@ -36,7 +36,8 @@ export function sortLeads(leads, sortKey) {
 /** Slices one page and returns the numbers for "Showing 11–20 of 28". */
 export function paginate(items, page, pageSize = PAGE_SIZE) {
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize))
-  const currentPage = Math.min(Math.max(1, page), totalPages) // clamp out-of-range pages
+  const requested = Number.isFinite(page) ? Math.trunc(page) : 1 // NaN/undefined -> page 1
+  const currentPage = Math.min(Math.max(1, requested), totalPages) // clamp out-of-range pages
   const start = (currentPage - 1) * pageSize
   const pageItems = items.slice(start, start + pageSize)
 

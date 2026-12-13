@@ -14,18 +14,24 @@ export function formatBudget(amount) {
   return lakhs >= 100 ? `₹${round2(n / 1e7)} Cr` : `₹${lakhs} L`
 }
 
-/** "2026-12-12T11:30:00Z" -> "12 Dec 2026" */
+const isValidDate = (date) => !Number.isNaN(date.getTime())
+
+/** "2026-12-12T11:30:00Z" -> "12 Dec 2026"; anything unparseable -> "—" */
 export function formatDate(iso) {
-  return new Date(iso).toLocaleDateString('en-IN', {
+  const date = new Date(iso)
+  if (!isValidDate(date)) return '—'
+  return date.toLocaleDateString('en-IN', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
   })
 }
 
-/** "2026-12-12T11:30:00Z" -> "12 Dec 2026, 5:00 pm" */
+/** "2026-12-12T11:30:00Z" -> "12 Dec 2026, 5:00 pm"; anything unparseable -> "—" */
 export function formatDateTime(iso) {
-  return new Date(iso).toLocaleString('en-IN', {
+  const date = new Date(iso)
+  if (!isValidDate(date)) return '—'
+  return date.toLocaleString('en-IN', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -34,7 +40,8 @@ export function formatDateTime(iso) {
   })
 }
 
-/** Local calendar date as YYYY-MM-DD (used in the CSV file name). */
+/** Local calendar date as YYYY-MM-DD (CSV file name and "Created On" column). */
 export function toDateStamp(date = new Date()) {
+  if (!isValidDate(date)) return ''
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 }

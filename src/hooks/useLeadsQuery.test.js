@@ -66,3 +66,9 @@ describe('paginate', () => {
     expect(paginate([], 1, 10)).toMatchObject({ items: [], page: 1, totalPages: 1, from: 0, to: 0 })
   })
 })
+
+describe('paginate with a bad page number', () => {
+  it.each([NaN, undefined, Infinity, -3])('treats %s as page 1', (page) => {
+    expect(paginate([1, 2, 3], page, 2)).toMatchObject({ page: 1, items: [1, 2], from: 1, to: 2 })
+  })
+})
