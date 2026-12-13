@@ -12,13 +12,19 @@ const COLUMNS = [
   { header: 'Notes', value: (lead) => lead.notes.map((note) => note.text).join(' | ') },
 ]
 
+// Spreadsheet apps treat a cell starting with = + - @ (or tab / carriage return)
+// as a formula, so a lead named "=HYPERLINK(...)" could run when the CSV is opened.
+const FORMULA_START = /^[=+\-@\t\r]/
+
 /**
- * RFC 4180 escaping: if a value contains a comma, double quote or line break,
- * wrap it in double quotes and double any quotes inside it.
- *   Hello, "world"  ->  "Hello, ""world"""
+ * 1. Formula injection (OWASP): prefix risky text with ' so it shows as plain text.
+ * 2. RFC 4180 escaping: if a value contains a comma, double quote or line break,
+ *    wrap it in double quotes and double any quotes inside it.
+ *      Hello, "world"  ->  "Hello, ""world"""
  */
 export function escapeCsvValue(value) {
-  const text = value === null || value === undefined ? '' : String(value)
+  let text = value === null || value === undefined ? '' : String(value)
+  if (typeof value === 'string' && FORMULA_START.test(text)) text = `'${text}`
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 
