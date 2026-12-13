@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { DEMO_CREDENTIALS, STORAGE_KEYS } from '../constants'
 
 const AuthContext = createContext(null)
@@ -18,6 +18,25 @@ function readStoredUser() {
  */
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(readStoredUser)
+
+  // React state can go stale while localStorage changes underneath it:
+  // - "storage" fires when ANOTHER tab logs in or out;
+  // - "pageshow" fires when the browser restores this page from its
+  //   back/forward cache, where the JS state is the one from before.
+  // In both cases, re-read the flag so a logged-out tab can't keep using the app.
+  useEffect(() => {
+    const syncFromStorage = () => {
+      const stored = readStoredUser()
+      // Keep the same object if nothing changed, to avoid needless re-renders.
+      setUser((current) => (current?.email === stored?.email ? current : stored))
+    }
+    window.addEventListener('storage', syncFromStorage)
+    window.addEventListener('pageshow', syncFromStorage)
+    return () => {
+      window.removeEventListener('storage', syncFromStorage)
+      window.removeEventListener('pageshow', syncFromStorage)
+    }
+  }, [])
 
   const login = useCallback((email, password) => {
     const isValid =
