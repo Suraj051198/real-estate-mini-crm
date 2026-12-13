@@ -17,7 +17,7 @@ import { exportLeadsToCsv } from '../utils/exportCsv'
 const LeadsChart = lazy(() => import('../components/dashboard/LeadsChart'))
 
 export default function Dashboard() {
-  const { leads } = useLeads()
+  const { leads, resetData } = useLeads()
   const query = useLeadsQuery(leads)
   const showToast = useToast()
   const [isAddOpen, setAddOpen] = useState(false)
@@ -37,6 +37,14 @@ export default function Dashboard() {
     showToast(`Exported ${count} ${count === 1 ? 'lead' : 'leads'} to CSV`)
   }
 
+  const handleReset = () => {
+    const ok = window.confirm('Reset to the original demo leads? Leads, status changes and notes you added will be lost.')
+    if (!ok) return
+    resetData()
+    query.clearFilters()
+    showToast('Demo data restored', 'info')
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -44,9 +52,14 @@ export default function Dashboard() {
           <h1 className="text-2xl font-semibold text-slate-900">Leads</h1>
           <p className="text-sm text-slate-500">Every enquiry across projects and channels.</p>
         </div>
-        <Button onClick={() => setAddOpen(true)}>
-          <span aria-hidden="true" className="text-base leading-none">+</span> Add lead
-        </Button>
+        <div className="flex gap-2">
+          <Button variant="danger" onClick={handleReset} className="flex-1 sm:flex-none">
+            Reset demo data
+          </Button>
+          <Button onClick={() => setAddOpen(true)} className="flex-1 sm:flex-none">
+            <span aria-hidden="true" className="text-base leading-none">+</span> Add lead
+          </Button>
+        </div>
       </div>
 
       <SummaryCards
