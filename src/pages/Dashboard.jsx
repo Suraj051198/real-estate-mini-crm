@@ -1,6 +1,8 @@
-import EmptyState from '../components/common/EmptyState'
+import { useCallback, useState } from 'react'
 import Button from '../components/common/Button'
+import EmptyState from '../components/common/EmptyState'
 import SummaryCards from '../components/dashboard/SummaryCards'
+import AddLeadModal from '../components/leads/AddLeadModal'
 import LeadCard from '../components/leads/LeadCard'
 import LeadsTable from '../components/leads/LeadsTable'
 import LeadsToolbar from '../components/leads/LeadsToolbar'
@@ -10,12 +12,19 @@ import { useLeadsQuery } from '../hooks/useLeadsQuery'
 export default function Dashboard() {
   const { leads } = useLeads()
   const query = useLeadsQuery(leads)
+  const [isAddOpen, setAddOpen] = useState(false)
+  const closeAddModal = useCallback(() => setAddOpen(false), [])
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-slate-900">Leads</h1>
-        <p className="text-sm text-slate-500">Every enquiry across projects and channels.</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-semibold text-slate-900">Leads</h1>
+          <p className="text-sm text-slate-500">Every enquiry across projects and channels.</p>
+        </div>
+        <Button onClick={() => setAddOpen(true)}>
+          <span aria-hidden="true" className="text-base leading-none">+</span> Add lead
+        </Button>
       </div>
 
       <SummaryCards
@@ -54,6 +63,8 @@ export default function Dashboard() {
           </>
         )}
       </section>
+
+      <AddLeadModal open={isAddOpen} onClose={closeAddModal} />
     </div>
   )
 }
