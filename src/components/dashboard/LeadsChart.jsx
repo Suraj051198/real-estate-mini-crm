@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { LEAD_SOURCES } from '../../constants'
+import { getCountAxis } from '../../utils/chartAxis'
 
 // One series, so one color (the app's indigo accent) and no legend: the title names it.
 const BAR_COLOR = '#4f46e5'
@@ -38,6 +39,9 @@ export default function LeadsChart({ leads }) {
     )
   }, [leads])
 
+  // data is sorted, so the first bar is the longest.
+  const axis = getCountAxis(data[0]?.count ?? 0)
+
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
       <h2 className="text-base font-semibold text-slate-900">Leads by source</h2>
@@ -49,7 +53,8 @@ export default function LeadsChart({ leads }) {
             <CartesianGrid horizontal={false} stroke={GRID_COLOR} />
             <XAxis
               type="number"
-              domain={[0, 'dataMax + 1']}
+              domain={axis.domain}
+              ticks={axis.ticks}
               allowDecimals={false}
               axisLine={false}
               tickLine={false}
