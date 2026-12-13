@@ -5,11 +5,15 @@ describe('formatBudget', () => {
   it.each([
     [4500000, '₹45 L'],
     [6250000, '₹62.5 L'],
-    [21000000, '₹2.1 Cr'],
+    [9995000, '₹99.95 L'],
+    [9999999, '₹1 Cr'], // rounds to 100 L, so it must switch to crore
     [10000000, '₹1 Cr'],
+    [21000000, '₹2.1 Cr'],
+    [100000, '₹1 L'],
+    [99999, '₹99,999'],
     [75000, '₹75,000'],
     ['abc', '—'],
-  ])('%s -> %s', (input, expected) => {
+  ])('formatBudget(%s) -> %s', (input, expected) => {
     expect(formatBudget(input)).toBe(expected)
   })
 })
