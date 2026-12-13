@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { LEAD_SOURCES, LEAD_STATUSES, PROJECTS } from '../../constants'
 import { formatBudget } from '../../utils/format'
-import { EMPTY_LEAD_FORM, validateLead } from '../../utils/validators'
+import { EMPTY_LEAD_FORM, isValidBudget, validateLead } from '../../utils/validators'
 import Button from '../common/Button'
 import Input from '../common/Input'
 import Select from '../common/Select'
@@ -36,8 +36,9 @@ export default function LeadForm({ existingLeads, onSubmit, onCancel }) {
     onSubmit(values)
   }
 
-  const budgetHint =
-    Number(values.budget) > 0 ? `= ${formatBudget(values.budget)}` : 'Amount in ₹, e.g. 4500000 for ₹45 L'
+  const budgetHint = isValidBudget(values.budget)
+    ? `= ${formatBudget(values.budget)}`
+    : 'Whole rupees, e.g. 4500000 for ₹45 L'
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -87,7 +88,7 @@ export default function LeadForm({ existingLeads, onSubmit, onCancel }) {
           type="number"
           inputMode="numeric"
           min="1"
-          step="any"
+          step="1"
           value={values.budget}
           onChange={handleChange}
           error={errors.budget}
