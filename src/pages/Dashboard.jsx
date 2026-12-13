@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useRef, useState } from 'react'
 import Button from '../components/common/Button'
 import EmptyState from '../components/common/EmptyState'
 import SummaryCards from '../components/dashboard/SummaryCards'
@@ -9,6 +9,10 @@ import Pagination from '../components/leads/Pagination'
 import LeadsToolbar from '../components/leads/LeadsToolbar'
 import { useLeads } from '../context/LeadsContext'
 import { useLeadsQuery } from '../hooks/useLeadsQuery'
+
+// Recharts is the heaviest dependency, so the chart is code-split into its own
+// chunk and loaded after the rest of the dashboard.
+const LeadsChart = lazy(() => import('../components/dashboard/LeadsChart'))
 
 export default function Dashboard() {
   const { leads } = useLeads()
@@ -40,6 +44,12 @@ export default function Dashboard() {
         activeStatus={query.filters.status}
         onSelectStatus={(status) => query.setFilter('status', status)}
       />
+
+      <Suspense
+        fallback={<div className="h-[356px] animate-pulse rounded-xl border border-slate-200 bg-white" />}
+      >
+        <LeadsChart leads={leads} />
+      </Suspense>
 
       <section
         ref={resultsRef}
