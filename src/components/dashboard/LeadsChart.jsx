@@ -49,6 +49,7 @@ export default function LeadsChart({ leads }) {
             <CartesianGrid horizontal={false} stroke={GRID_COLOR} />
             <XAxis
               type="number"
+              domain={[0, 'dataMax + 1']}
               allowDecimals={false}
               axisLine={false}
               tickLine={false}
